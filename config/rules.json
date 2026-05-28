@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "description": "Rule-based email classification. First match wins by priority.",
+  "rules": [
+    {
+      "id": "business-whitelist",
+      "priority": 1,
+      "match": "sender_in_list",
+      "list": "whitelist",
+      "label": "💼 Action-Required",
+      "actions": ["label", "notify_digest"]
+    },
+    {
+      "id": "meeting-keywords",
+      "priority": 2,
+      "match": "subject_contains",
+      "keywords": ["agendar", "reunión", "meeting", "calendly", "zoom", "llamada", "kickoff", "sesión", "appointment"],
+      "label": "🗓️ Meeting",
+      "actions": ["label"]
+    },
+    {
+      "id": "finance-senders",
+      "priority": 3,
+      "match": "sender_in_list",
+      "list": "finance",
+      "label": "💰 Finance",
+      "actions": ["label"]
+    },
+    {
+      "id": "finance-keywords",
+      "priority": 4,
+      "match": "subject_contains",
+      "keywords": ["invoice", "payment", "receipt", "factura", "pago", "confirmado", "stripe", "order", "pedido", "transacción"],
+      "label": "💰 Finance",
+      "actions": ["label"]
+    },
+    {
+      "id": "dev-senders",
+      "priority": 5,
+      "match": "sender_in_list",
+      "list": "dev",
+      "label": "🔧 Dev/Sys",
+      "actions": ["label"]
+    },
+    {
+      "id": "dev-keywords",
+      "priority": 6,
+      "match": "subject_contains",
+      "keywords": ["fizzy", "deploy", "error", "alert", "notification", "bug", "issue", "github", "build"],
+      "label": "🔧 Dev/Sys",
+      "actions": ["label"]
+    },
+    {
+      "id": "2fa-codes",
+      "priority": 7,
+      "match": "subject_contains",
+      "keywords": ["code:", "verification", "OTP", "security code", "código de verificación", "authentication", "two-factor"],
+      "label": "🔐 2FA",
+      "actions": ["label", "auto_archive_after_hours:6"]
+    },
+    {
+      "id": "promo-senders",
+      "priority": 8,
+      "match": "sender_in_list",
+      "list": "promo",
+      "label": "📢 Marketing",
+      "actions": ["label", "auto_archive_after_hours:72"]
+    },
+    {
+      "id": "promo-keywords",
+      "priority": 9,
+      "match": "subject_contains",
+      "keywords": ["unsubscribe", "promotional", "oferta", "descuento", "sale", "black friday", "promo", "newsletter", "suscríbete"],
+      "label": "📢 Marketing",
+      "actions": ["label", "auto_archive_now"]
+    },
+    {
+      "id": "update-senders",
+      "priority": 10,
+      "match": "sender_in_list",
+      "list": "updates",
+      "label": "📡 Updates",
+      "actions": ["label", "auto_archive_after_hours:24"]
+    },
+    {
+      "id": "update-keywords",
+      "priority": 11,
+      "match": "subject_contains",
+      "keywords": ["update", "novedades", "what's new", "release notes", "changelog"],
+      "label": "📡 Updates",
+      "actions": ["label"]
+    },
+    {
+      "id": "default",
+      "priority": 999,
+      "match": "always",
+      "label": "📥 Unsorted",
+      "actions": ["label"]
+    }
+  ]
+}
