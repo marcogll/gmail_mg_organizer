@@ -1,26 +1,37 @@
 <p align="center">
-  <a href="https://soul23.mx" target="_blank">
-    <img src="https://raw.githubusercontent.com/marcogll/mg_data_storage/refs/heads/main/soul23/logo/s23_logo.svg" width="80" alt="Soul23">
+  <a href="https://soul23.mx">
+    <picture>
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcset="https://raw.githubusercontent.com/marcogll/mg_data_storage/refs/heads/main/soul23/logo/soul23_logo_wh.png">
+      <source
+        media="(prefers-color-scheme: light)"
+        srcset="https://raw.githubusercontent.com/marcogll/mg_data_storage/refs/heads/main/soul23/logo/soul23_logo_blk.png">
+      <img
+        src="https://raw.githubusercontent.com/marcogll/mg_data_storage/refs/heads/main/soul23/logo/soul23_logo_blk.png"
+        width="110"
+        alt="Soul:23">
+    </picture>
   </a>
 </p>
 
 <h1 align="center">Gmail MG Organizer</h1>
 
 <p align="center">
-  Organización determinística de inbox Gmail mediante reglas JSON.
-  <br>
-  Sin IA. Sin ML. Sin APIs externas.
+  Organización determinística de inbox Gmail mediante reglas JSON. Sin IA, sin ML, sin APIs externas.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11%2B-3a3a3a?style=flat-square" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/gog-Gmail_CLI-3a3a3a?style=flat-square" alt="gog CLI">
-  <img src="https://img.shields.io/badge/Labels-Automated-3a3a3a?style=flat-square" alt="Labels Automated">
-  <img src="https://img.shields.io/badge/Archive-Auto-3a3a3a?style=flat-square" alt="Auto Archive">
-  <img src="https://img.shields.io/badge/Digest-Daily-3a3a3a?style=flat-square" alt="Daily Digest">
+  <img src="https://img.shields.io/badge/Python-3a3a3a?style=flat-square&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/Gmail-3a3a3a?style=flat-square&logo=gmail&logoColor=white">
+  <img src="https://img.shields.io/badge/JSON-3a3a3a?style=flat-square&logo=json&logoColor=white">
 </p>
 
 ---
+
+## Description
+
+Organización determinística del inbox de Gmail mediante reglas JSON: etiquetado y archivado automatizado de correos y digest diario. Sin IA, sin ML y sin APIs externas, vía CLI con Gmail.
 
 ## Filosofía del 23
 
